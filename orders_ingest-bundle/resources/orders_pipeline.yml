@@ -1,7 +1,7 @@
 resources:
   pipelines:
     orders_pipeline:
-      name: orders_pipeline
+      name: orders_pipeline_prod
       catalog: ${var.catalog}
       schema: ${var.schema}
       serverless: true
