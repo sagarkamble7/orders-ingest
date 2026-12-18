@@ -1,0 +1,17 @@
+resources:
+  pipelines:
+    orders_pipeline:
+      name: orders_pipeline
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      configuration:
+        volume_base: ${var.volume_base}
+      libraries:
+        - file:
+            path: ../src/pipeline/bronze.py
+        - file:
+            path: ../src/pipeline/silver.py
+        - file:
+            path: ../src/pipeline/scd.py

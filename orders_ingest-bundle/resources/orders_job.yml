@@ -1,0 +1,31 @@
+resources:
+  jobs:
+    orders_ingest_job:
+      name: orders_ingest_job
+
+      parameters:
+        - name: drive_connection
+          default: ${var.drive_connection}
+        - name: volume_base
+          default: ${var.volume_base}
+        - name: erp_folder_url
+          default: ${var.erp_folder_url}
+        - name: crm_folder_url
+          default: ${var.crm_folder_url}
+        - name: pos_folder_url
+          default: ${var.pos_folder_url}
+
+      # tasks:
+      #   - task_key: copy_drive_to_volume
+      #     spark_python_task:
+      #       python_file: ../src/notebooks/01_copy_drive_to_volume.py
+      tasks:
+        - task_key: copy_drive_to_volume
+          notebook_task:
+            notebook_path: ../src/notebooks/01_copy_drive_to_volume.ipynb
+
+        - task_key: run_orders_pipeline
+          depends_on:
+            - task_key: copy_drive_to_volume
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.orders_pipeline.id}
