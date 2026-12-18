@@ -1,0 +1,37 @@
+bundle:
+  name: orders_ingest
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: sdp_dev
+  schema:
+    default: orders
+  volume_base:
+    default: /Volumes/sdp_demo/raw/landing/source_files
+  drive_connection:
+    default: google_drive
+  erp_folder_url:
+    default: https://drive.google.com/drive/folders/1oEO8I3J1kg9DJCSfHPZ4Q8ERv1M8Hwig
+  crm_folder_url:
+    default: https://drive.google.com/drive/folders/1vf6C8_zHU25-CwMy6F5koiErkkSoyR-m
+  pos_folder_url:
+    default: https://drive.google.com/drive/folders/18cL5eGqwz0z4w5iXfQ6rfNz9jGFlLIXA
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: sdp_dev
+      volume_base: /Volumes/sdp_dev/raw/landing/source_files
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: sdp_prod
+      volume_base: /Volumes/sdp_prod/raw/landing/source_files
