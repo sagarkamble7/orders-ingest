@@ -1,5 +1,5 @@
 import pyspark.pipelines as dp
-from pyspark.sql.funcitons import *
+from pyspark.sql.functions import *
 
 # sales per day(latest version for each order only, from scd1)
 
