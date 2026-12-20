@@ -15,3 +15,5 @@ resources:
             path: ../src/pipeline/silver.py
         - file:
             path: ../src/pipeline/scd.py
+        - file:
+            path: ../src/pipeline/gold.py
