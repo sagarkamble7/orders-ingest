@@ -17,7 +17,7 @@ def gold_customer_summary():
                 .groupBy(col("customer_id"))\
                     .agg(
                         count("*").alias("total_orders"),
-                        round(sum(col("amount")), 2).alias("total_amount")
+                        round(sum(col("amount")), 2).alias("total_amount"),
                         round(avg(col("amount")), 2).alias("avg_amount")
                     )
 
@@ -27,7 +27,7 @@ def gold_quality_by_source():
     df = spark.readStream.table("bronze_orders")\
                 .groupBy(col("source_system"))\
                 .agg(
-                    count("*").alias("total_records")
+                    count("*").alias("total_records"),
                     sum(
                         when(col("is_quarantined"), 1).otherwise(0).alias("quarantined_rows")
                     )
